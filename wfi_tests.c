@@ -50,6 +50,9 @@ bool wfi_exception_tests() {
     );   
 
     goto_priv(PRIV_M);
+    CSRC(mip, 0b0100);     // clear pending interrupt so WFI enters wait state
+    CSRC(mie, 0b0100);     // and times out, triggering the TW=1 illegal instruction check
+    CSRC(mideleg, 0b0100);
     CSRS(mstatus, MSTATUS_TW);
 
     goto_priv(PRIV_HS);
